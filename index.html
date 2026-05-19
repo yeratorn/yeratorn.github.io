@@ -1,7 +1,193 @@
-<!DOCTYPE html>
-<html>
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yerko Torres Nova</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages.</p>
+
+  <header>
+    <nav class="navbar">
+  <button id="btn-inicio" onclick="cambiarTexto('inicio')">Inicio</button>
+  <button id="btn-servicios" onclick="cambiarTexto('servicios')">Servicios</button>
+  <button id="btn-proyectos" onclick="cambiarTexto('proyectos')">Proyectos</button>
+  <button id="btn-blog" onclick="cambiarTexto('blog')">Blog</button>
+
+  <button id="btn-idioma" class="btn-idioma" onclick="cambiarIdioma()">EN</button>
+</nav>
+  </header>
+
+<main>
+  <section class="contenedor">
+	<div id="bloque-inicio" class="bloque-inicio">
+    <div class="foto-inicio-con-caption">
+  <div class="foto-inicio">
+    <img id="imagen-seccion" src="" alt="">
+  </div>
+
+  <p id="caption-foto" class="caption-foto"></p>
+</div>
+
+<div class="presentacion-inicio">
+  <h1 id="titulo"></h1>
+  <div id="cuadro-texto" class="cuadro-texto"></div>
+</div>
+    </div>
+
+  </section>
+</main>
+
+  <footer>
+    <p>&copy; 2026</p>
+
+    <div class="footer-links">
+      <a href="#">Contacto/Contact:
+yerko dot torresn at gmail dot com/
+yerko dot torres at usm dot cl</a>
+    </div>
+  </footer>
+
+<script>
+  let idioma = "es";
+  let seccionActual = "inicio";
+const textosHeader = {
+  es: {
+    inicio: "Inicio",
+    servicios: "Servicios",
+    proyectos: "Proyectos",
+    blog: "Blog",
+    idioma: "EN"
+  },
+  en: {
+    inicio: "Home",
+    servicios: "Services",
+    proyectos: "Projects",
+    blog: "Blog",
+    idioma: "ES"
+  }
+};
+
+  const contenido = {
+  es: {
+    inicio: {
+      titulo: "Inicio",
+      texto: "Hola, soy Yerko, profesor de matemáticas en la Universidad Federico Santa María. Actualmente, me interesa la geometría y sus interacciones, tanto a nivel teórico como aplicado.",
+      imagen: "img/foto.jpg",
+      caption: "Me & Mr. Sting"
+    },
+    servicios: {
+      titulo: "Docencia",
+      texto: "MAT 73525 (USM) - Introducción al Calculo para Arquitectura 2026-1 <br><br> MAT 070 (USM) - Introducción al Calculo 2026-1 <br><br> MAT 060 (USM) - Algebra y Geometría 2025-2 <br><br> MAT 061 - Algebra Lineal 2025-1 2025-2<br><br>  MAT 235 (USM) -Variable Compleja 2024-2<br><br> MAT 021 (USM) - Matemática I (2018-1, 2018-2)",
+      imagen: "img/teaching.jpg",
+      caption: ""
+    },
+    proyectos: {
+      titulo: "Proyectos",
+      texto: "<strong>Investigación</strong> <br><br> 1 - Reciprocity For Dedekind Sums via Conical Zeta Values (2025) <a href='https://arxiv.org/abs/2512.20542' target='_blank'>Arxiv</a> <br> 2 - On the geography of 3-folds via asymptotic behavior of invariants (2023) <a href='https://arxiv.org/abs/2307.10516' target='_blank'>Arxiv</a> <br> 3 - Periods of Generalized Fermat Curves (2020) <a href='https://arxiv.org/abs/1812.09436' target='_blank'>Arxiv</a> <br><br> <strong>Textos, Libros</strong> <br><br> 1 - Algebra Lineal Básica <a href='https://github.com/yeratorn/algebra-lineal-basica/tree/main' target='_blank'>GitHub</a> <br> 2 - Geometría Compleja Básica (Pronto)<br><br> <strong>Codigo</strong> <br><br> 1 - recandconiczeta (v.0.0 2025) <a href='https://github.com/yeratorn/recandconiczeta' target='_blank'>GitHub</a> <br><br> <strong>Tesis</strong> <br><br> Licenciado en Matemáticas, UTFSM, Chile. <a href='https://drive.google.com/file/d/0B-4mjGQ3tfWSWnRnRXFXdUlMbXM/view?usp=sharing&resourcekey=0-Pn5yNBqwaeg02jPtLimVOA' target='_blank'>(Beamer)</a>  <br> Magister en Matemáticas, UTFSM, Chile. <a href='https://cris.usm.cl/entities/tesis/dcb13f7b-4a5f-466b-9849-92c1b1d11749' target='_blank'>(Link)</a> <br> Doctor en Matemáticas, PUC, Chile.  <a href='https://doi.org/10.7764/tesisUC/MAT/74443' target='_blank'>(Link)</a>",
+      imagen: "img/lana.jpg",
+      caption: "Lana Banana"
+    },
+    blog: {
+  titulo: "Blog",
+  texto: `
+    <p>Algunas entradas y notas breves:</p>
+
+    <ul class="lista-blog">
+      <li>
+        <a href="entradas/geometria.html">Geometría e intuición</a>
+        <span>Una nota breve sobre geometría y pensamiento visual.</span>
+      </li>
+    </ul>
+  `,
+  imagen: "img/blog.jpg",
+  caption: "Notas y entradas"
+}
+  },
+
+  en: {
+    inicio: {
+      titulo: "Home",
+      texto: "Hi, I am Yerko, a mathematics professor at Universidad Federico Santa María. My current interests focus on geometry and its interactions, both from a theoretical and applied perspective.",
+      imagen: "img/foto.jpg",
+      caption: "Me & Mr. Sting"
+    },
+    servicios: {
+      titulo: "Teaching",
+      texto: "MAT 73525 (USM) - Introducción al Calculo para Arquitectura 2026-1 <br><br> MAT 070 (USM) - Introducción al Calculo 2026-1 <br><br> MAT 060 (USM) - Algebra y Geometría 2025-2 <br><br> MAT 061 - Algebra Lineal 2025-1 2025-2<br><br>  MAT 235 (USM) -Variable Compleja 2024-2<br><br> MAT 021 (USM) - Matemática I (2018-1, 2018-2)",
+      imagen: "img/teaching.jpg",
+      caption: ""
+    },
+    proyectos: {
+      titulo: "Projects",
+      texto: "<strong>Research</strong> <br><br> 1 - Reciprocity For Dedekind Sums via Conical Zeta Values (2025)  <a href='https://arxiv.org/abs/2512.20542' target='_blank'>Arxiv</a> <br> 2 - On the geography of 3-folds via asymptotic behavior of invariants (2023) <a href='https://arxiv.org/abs/1812.09436' target='_blank'>Arxiv</a> <br> 3 - Periods of Generalized Fermat Curves (2020) <a href='https://arxiv.org/abs/1812.09436' target='_blank'>Arxiv</a> <br><br> <strong>Books, Manuscripts</strong> <br><br> 1 - Algebra Lineal Básica <a href='https://github.com/yeratorn/algebra-lineal-basica/tree/main' target='_blank'>GitHub</a> <br> 2 - Geometría Compleja Básica (soon) <br><br> <strong>Code</strong> <br><br> 1 - recandconiczeta (v.0.0 2025) <a href='https://github.com/yeratorn/recandconiczeta' target='_blank'>GitHub</a> <br><br> <strong>Thesis</strong> <br><br> B.Sc. in Mathematics, UTFSM, Chile. <a href='https://drive.google.com/file/d/0B-4mjGQ3tfWSWnRnRXFXdUlMbXM/view?usp=sharing&resourcekey=0-Pn5yNBqwaeg02jPtLimVOA' target='_blank'>(Beamer)</a> <br> M.Sc. in  Mathematics, UTFSM, Chile. <a href='https://cris.usm.cl/entities/tesis/dcb13f7b-4a5f-466b-9849-92c1b1d11749' target='_blank'>(Link)</a> <br> Ph.D in Mathematics, PUC, Chile. <a href='https://doi.org/10.7764/tesisUC/MAT/74443' target='_blank'>(Link)</a> ",
+      imagen: "img/lana.jpg",
+      caption: "Lana Banana"
+    },
+    blog: {
+  titulo: "Blog",
+  texto: `
+    <p>Some short posts and notes:</p>
+
+    <ul class="lista-blog">
+      <li>
+        <a href="entradas/geometria.html">Geometry and intuition</a>
+        <span>A short note on geometry and visual thinking.</span>
+      </li>
+    </ul>
+  `,
+  imagen: "img/blog.jpg",
+  caption: "Notes and posts"
+}
+  }
+};
+
+function actualizarHeader() {
+  document.getElementById("btn-inicio").textContent = textosHeader[idioma].inicio;
+  document.getElementById("btn-servicios").textContent = textosHeader[idioma].servicios;
+  document.getElementById("btn-proyectos").textContent = textosHeader[idioma].proyectos;
+  document.getElementById("btn-blog").textContent = textosHeader[idioma].blog;
+  document.getElementById("btn-idioma").textContent = textosHeader[idioma].idioma;
+}
+
+  function cambiarTexto(seccion) {
+  seccionActual = seccion;
+
+  const titulo = document.getElementById("titulo");
+  const cuadro = document.getElementById("cuadro-texto");
+  const imagen = document.getElementById("imagen-seccion");
+  const caption = document.getElementById("caption-foto");
+
+  titulo.classList.add("saliendo");
+  cuadro.classList.add("saliendo");
+  imagen.classList.add("saliendo");
+
+  setTimeout(() => {
+    const datos = contenido[idioma][seccion];
+
+    titulo.textContent = datos.titulo;
+    cuadro.innerHTML = datos.texto;
+    imagen.src = datos.imagen;
+    imagen.alt = datos.titulo;
+    caption.textContent = datos.caption;
+
+    titulo.classList.remove("saliendo");
+    cuadro.classList.remove("saliendo");
+    imagen.classList.remove("saliendo");
+  }, 250);
+}
+
+
+function cambiarIdioma() {
+  idioma = idioma === "es" ? "en" : "es";
+
+  actualizarHeader();
+  cambiarTexto(seccionActual);
+}
+actualizarHeader();
+cambiarTexto("inicio");
+</script>
+
 </body>
 </html>
